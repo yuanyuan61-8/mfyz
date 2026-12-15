@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="魔法原子具身智能实训作品。Z1 路径跟踪、视觉定位和 SmolVLA 机械臂推盘的仿真记录。">
+<title>MFYZ 机器人仿真实录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="mark" href="#top" aria-label="MFYZ 首页"><svg viewBox="0 0 38 30" width="36" height="30" aria-hidden="true"><path fill="currentColor" d="M0 25 10 5h7L7 25zm11 0L21 5h7L18 25zm11 0 9-18 7 18z"/></svg>MFYZ</a>
+<nav aria-label="页面导航"><a href="#nav">路径跟踪</a><a href="#vision">视觉定位</a><a href="#arm">机械臂</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow">魔法原子具身智能实训　/　2026.08</div>
+<h1>机器人仿真实录</h1></div>
+<p>让 Z1 绕开障碍、停在目标前，再用视觉语言动作模型控制机械臂推盘。以下是三段仿真录像和一张相机原图。</p></div>
+<section id="nav">
+<div class="heading"><span>01</span><h2>Z1 绕障与路径跟踪</h2></div>
+<p>用 A* 规划一条长 8.54 米、包含 31 个路径点的路线。红色方块是障碍物，绿色立柱标记终点。两次实验使用同一条路线，分别通过 SDK 和 ROS 2 发送运动指令。</p>
+<div class="pair">
+<figure><video width="444" height="296" controls playsinline preload="none" poster="sdk.jpg" src="sdk.mp4" aria-label="Z1 使用 SDK 绕开红色障碍物，五倍速回放"></video><figcaption><div><h3>SDK 摇杆控制</h3><small>Gazebo　/　5 倍速</small></div><div class="metric">0.07 m<small>终点误差</small></div></figcaption></figure>
+<figure><video width="560" height="374" controls playsinline preload="none" poster="ros2.jpg" src="ros2.mp4" aria-label="Z1 通过 ROS 2 速度指令到达目标，两倍速回放"></video><figcaption><div><h3>ROS 2 速度控制</h3><small>Gazebo　/　2 倍速</small></div><div class="metric">0.12 m<small>终点误差</small></div></figcaption></figure>
+</div>
+<details><summary>终点误差是怎么算的？</summary><p>以 Gazebo 记录的机器人最终位置为准，计算它到目标点 (7.00, 5.00) 的平面距离。SDK 的结束位置为 (6.93, 4.98)，ROS 2 为 (6.90, 5.06)，单位为米。两组各回放一次，速度限制不同，数据只描述本次表现。</p></details>
+</section>
+<section id="vision" class="split">
+<div><div class="heading"><span>02</span><h2>从红色方块到停靠点</h2></div>
+<p>从 Z1 仿真相机画面中筛出 4,922 个红色像素，取对应三维点的中位数，再转换到机器人本体坐标系。方块在前方约 1.23 米，我预留了 0.60 米的停靠距离。</p>
+<dl><div><dt>计划前进</dt><dd>0.63 m</dd></div><div><dt>仿真前进</dt><dd>0.49 m</dd></div><div><dt>停靠误差</dt><dd>0.14 m</dd></div></dl>
+</div>
+<figure><a href="z1.png" aria-label="查看 Z1 原始相机画面"><img src="z1.png" width="1280" height="720" loading="lazy" alt="从 Z1 双手之间望向蓝色方块、红色方块与绿色圆柱"></a><figcaption><small>仿真相机原图　/　1280 × 720</small><a href="z1.png">查看原图 ↗</a></figcaption></figure>
+</section>
+<section id="arm" class="split">
+<div><div class="heading"><span>03</span><h2>SmolVLA 机械臂推盘</h2></div>
+<p>任务是把盘子推到炉灶前。预训练的 SmolVLA 接收图像、机械臂状态和任务指令，输出一段连续动作。画面中，夹爪靠近盘子边缘，将它向左推至炉灶前方。</p>
+<p class="muted">本段为 LIBERO 中的一次仿真回放，已去掉环境自动复位的最后一帧。单次结果无法代表多次试验的成功率。</p></div>
+<figure class="arm"><video width="256" height="256" controls playsinline preload="none" poster="push.jpg" src="push.mp4" aria-label="SmolVLA 在 LIBERO 仿真中把盘子推到炉灶前"></video><figcaption><small>LIBERO Goal　/　任务 5　/　原速</small></figcaption></figure>
+</section>
+</main>
+<footer class="wrap"><span>MFYZ　/　2026.08</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>
