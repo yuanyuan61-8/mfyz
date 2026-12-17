@@ -6,18 +6,18 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="魔法原子具身智能实训作品。Z1 路径跟踪、视觉定位和 SmolVLA 机械臂推盘的仿真记录。">
+<meta name="description" content="Z1 路径跟踪与视觉定位、SmolVLA 机械臂推盘，以及 VBot 四足机器人爬坡与平台停稳的单回合仿真录像。">
 <title>MFYZ 机器人仿真实录</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="mark" href="#top" aria-label="MFYZ 首页"><svg viewBox="0 0 38 30" width="36" height="30" aria-hidden="true"><path fill="currentColor" d="M0 25 10 5h7L7 25zm11 0L21 5h7L18 25zm11 0 9-18 7 18z"/></svg>MFYZ</a>
-<nav aria-label="页面导航"><a href="#nav">路径跟踪</a><a href="#vision">视觉定位</a><a href="#arm">机械臂</a></nav></div></header>
+<nav aria-label="页面导航"><a href="#nav">路径跟踪</a><a href="#vision">视觉定位</a><a href="#arm">机械臂</a><a href="#vbot">机器狗</a></nav></div></header>
 <main class="wrap">
-<div class="hero"><div><div class="eyebrow">魔法原子具身智能实训　/　2026.08</div>
+<div class="hero"><div><div class="eyebrow">具身智能与强化学习　/　2026.08 – 12</div>
 <h1>机器人仿真实录</h1></div>
-<p>让 Z1 绕开障碍、停在目标前，再用视觉语言动作模型控制机械臂推盘。以下是三段仿真录像和一张相机原图。</p></div>
+<p>从 Z1 绕障、视觉停靠到机械臂推盘，再看四足机器人怎样走过起伏路面、爬上斜坡并站稳。<br><a href="#vbot">观看 VBot 完整回放 · 36 秒 ↓</a></p></div>
 <section id="nav">
 <div class="heading"><span>01</span><h2>Z1 绕障与路径跟踪</h2></div>
 <p>用 A* 规划一条长 8.54 米、包含 31 个路径点的路线。红色方块是障碍物，绿色立柱标记终点。两次实验使用同一条路线，分别通过 SDK 和 ROS 2 发送运动指令。</p>
@@ -40,7 +40,15 @@
 <p class="muted">本段为 LIBERO 中的一次仿真回放，已去掉环境自动复位的最后一帧。单次结果无法代表多次试验的成功率。</p></div>
 <figure class="arm"><video width="256" height="256" controls playsinline preload="none" poster="push.jpg" src="push.mp4" aria-label="SmolVLA 在 LIBERO 仿真中把盘子推到炉灶前"></video><figcaption><small>LIBERO Goal　/　任务 5　/　原速</small></figcaption></figure>
 </section>
+<section class="split" id="vbot">
+<div><div class="heading"><span>04</span><h2>VBot 机器狗爬坡与停稳</h2></div>
+<p>VBot 从起点出发，依次经过坑洼路面的 02 号点和斜坡上的 05 号点，越过终点线后继续登上 2026 平台。到达驻停位置后，控制器利用关节速度反馈减小抖动。</p>
+<dl><div><dt>经过 02</dt><dd>03.76 s</dd></div><div><dt>经过 05</dt><dd>21.54 s</dd></div><div><dt>站稳满 1 秒</dt><dd>33.86 s</dd></div></dl>
+<details><summary>训练和回放如何核对？</summary><p>策略先通过行为克隆学习示范动作，再用 PPO 微调 200 次，训练时保留示范损失。视频由同一回合的仿真状态逐帧渲染。以上时间按播放器计，站稳判据为本地测试规则，单次回放不代表多次试验的成功率。</p></details></div>
+<figure><video width="1920" height="1080" controls playsinline preload="none" poster="vbot.jpg" src="vbot.mp4" aria-label="VBot 机器狗从起点经过两个路点，沿斜坡登上平台并站稳的完整仿真回放"></video>
+<figcaption><small>MotrixArena S1　/　第一赛段　/　原速</small><a href="vbot.mp4">单独播放 ↗</a></figcaption></figure>
+</section>
 </main>
-<footer class="wrap"><span>MFYZ　/　2026.08</span><a href="#top">回到顶部 ↑</a></footer>
+<footer class="wrap"><span>MFYZ　/　2026.12</span><a href="#top">回到顶部 ↑</a></footer>
 </body>
 </html>
