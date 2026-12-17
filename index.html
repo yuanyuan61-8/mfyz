@@ -6,18 +6,33 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="Z1 路径跟踪与视觉定位、SmolVLA 机械臂推盘，以及 VBot 四足机器人爬坡与平台停稳的单回合仿真录像。">
-<title>MFYZ 机器人仿真实录</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="圆圆的机器人项目集。观看灵巧手开发与机器人舞蹈两项获奖作品，以及 Z1 导航与视觉定位、机械臂推盘和四足机器人爬坡回放。">
+<title>圆圆的项目</title>
+<link rel="stylesheet" href="style.css?v=20261217">
 </head>
 <body id="top">
 <header><div class="wrap bar">
-<a class="mark" href="#top" aria-label="MFYZ 首页"><svg viewBox="0 0 38 30" width="36" height="30" aria-hidden="true"><path fill="currentColor" d="M0 25 10 5h7L7 25zm11 0L21 5h7L18 25zm11 0 9-18 7 18z"/></svg>MFYZ</a>
-<nav aria-label="页面导航"><a href="#nav">路径跟踪</a><a href="#vision">视觉定位</a><a href="#arm">机械臂</a><a href="#vbot">机器狗</a></nav></div></header>
+<a class="mark" href="#top" aria-label="圆圆的项目 首页"><svg viewBox="0 0 38 30" width="36" height="30" aria-hidden="true"><circle cx="14" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="3"/></svg>圆圆的项目</a>
+<nav aria-label="页面导航"><a href="#competition">比赛作品</a><a href="#nav">路径跟踪</a><a href="#vision">视觉定位</a><a href="#arm">机械臂</a><a href="#vbot">机器狗</a></nav></div></header>
 <main class="wrap">
-<div class="hero"><div><div class="eyebrow">具身智能与强化学习　/　2026.08 – 12</div>
-<h1>机器人仿真实录</h1></div>
-<p>从 Z1 绕障、视觉停靠到机械臂推盘，再看四足机器人怎样走过起伏路面、爬上斜坡并站稳。<br><a href="#vbot">观看 VBot 完整回放 · 36 秒 ↓</a></p></div>
+<section id="competition">
+<div class="eyebrow">2026年全国大学生机器人与算法大赛　/　模拟仿真赛道</div>
+<h1>圆圆的项目</h1>
+<div class="awards">
+<figure id="sorting">
+<figcaption><h2>灵巧手开发赛道</h2><strong>初赛一等奖</strong></figcaption>
+<video width="576" height="432" controls playsinline preload="none" poster="sorting.jpg" src="sorting.mp4" aria-label="灵巧手依次搬运红色方块、绿色圆柱、蓝球和白盘"></video>
+<div class="credits"><small>ROS 2 · Gazebo · OpenCV</small><a href="sorting.mp4">单独播放 ↗</a></div>
+<p>蓝球和白盘的中心重合。先移走蓝球，再搬白盘，四件物体依次进入对应区域。仿真按规划轨迹设置手和物体的位姿。</p>
+</figure>
+<figure id="dance">
+<figcaption><h2>机器人舞蹈赛道</h2><strong>初赛二等奖</strong></figcaption>
+<video width="620" height="880" controls playsinline preload="none" poster="dance.jpg" src="dance.mp4" aria-label="双足机器人舞蹈《星跃》，含配乐、双周旋转和单腿定格"></video>
+<div class="credits"><small>MuJoCo · 120 BPM · 原创配乐</small><a href="dance.mp4">单独播放 ↗</a></div>
+<p>《星跃》用 81 个关键帧编排 20 个关节。机器人跟随节拍连续旋转两圈，沿八字路线移动，最后以单腿造型收尾。</p>
+</figure>
+</div>
+</section>
 <section id="nav">
 <div class="heading"><span>01</span><h2>Z1 绕障与路径跟踪</h2></div>
 <p>用 A* 规划一条长 8.54 米、包含 31 个路径点的路线。红色方块是障碍物，绿色立柱标记终点。两次实验使用同一条路线，分别通过 SDK 和 ROS 2 发送运动指令。</p>
@@ -49,6 +64,6 @@
 <figcaption><small>MotrixArena S1　/　第一赛段　/　原速</small><a href="vbot.mp4">单独播放 ↗</a></figcaption></figure>
 </section>
 </main>
-<footer class="wrap"><span>MFYZ　/　2026.12</span><a href="#top">回到顶部 ↑</a></footer>
+<footer class="wrap"><span>圆圆的项目　/　2026.12</span><a href="#top">回到顶部 ↑</a></footer>
 </body>
 </html>

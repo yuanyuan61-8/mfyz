@@ -36,3 +36,23 @@ dt{font-size:13px;margin-bottom:5px;color:var(--soft)}
 footer{border-top:1px solid var(--rule);padding:25px 0 42px}
 @media(max-width:780px){.hero,.pair,.split{display:grid;grid-template-columns:1fr;gap:22px}.hero{padding:36px 0 30px;gap:16px}.hero p{max-width:none}.bar{height:64px}.mark{font-size:16px;gap:6px}svg{width:25px}nav{font-size:13px;gap:14px}h3{font-size:17px}section,.split{padding:27px 0}p{font-size:15px}figcaption,small{font-size:13px}.metric,dd{font-size:21px}.heading{gap:11px}dl{justify-content:space-between;gap:5px}}
 @media(max-width:370px){nav{gap:9px;font-size:12px}.mark svg{display:none}dd{font-size:18px}}
+#competition{border-top:0;padding-top:30px}
+#competition h1{font-size:clamp(34px,4.5vw,52px);margin:6px 0 24px}
+.awards{display:grid;grid-template-columns:1.25fr 1fr;gap:4%}
+.awards figcaption{margin:0 0 12px;gap:8px}
+.awards h2{font-size:clamp(20px,2.3vw,25px)}
+.awards strong{font-size:15px;font-weight:650;color:var(--teal);white-space:nowrap}
+.awards video{width:100%;height:min(34vw,398px);object-fit:contain;background:#081017}
+#sorting video{background:#eaeae7}
+#dance video{background:#000}
+.credits{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:14px}
+.awards p{font-size:15px;line-height:1.75}
+@media(max-width:780px){
+ .bar{height:auto;display:block;padding:12px 0}.mark{width:fit-content;font-size:18px}
+ nav{justify-content:space-between;gap:6px;margin-top:8px;flex-wrap:wrap}
+ #competition{padding-top:22px}#competition h1{margin-bottom:18px}
+ .eyebrow{font-size:12px;letter-spacing:0}
+ .awards{grid-template-columns:1fr;gap:30px}
+ .awards video{height:auto;max-height:68vh}
+ .credits,.credits small{font-size:12px}
+}
