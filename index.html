@@ -6,9 +6,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="圆圆的机器人项目集。观看灵巧手开发与机器人舞蹈获奖作品、魔法原子 Z1 真机动作实录，以及导航、视觉定位、机械臂推盘和四足机器人爬坡仿真。">
+<meta name="description" content="圆圆的机器人项目集。观看灵巧手开发与机器人舞蹈获奖作品、魔法原子 Z1 真机动作与展厅语音导览，以及导航、视觉定位、机械臂推盘和四足机器人爬坡仿真。">
 <title>圆圆的项目</title>
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261218a">
 </head>
 <body id="top">
 <header><div class="wrap bar">
@@ -33,17 +33,26 @@
 </figure>
 </div>
 </section>
-<section class="split live" id="z1-live">
-<div>
+<section class="live" id="z1-live" aria-labelledby="live-title">
+<div class="live-copy">
 <div class="eyebrow">魔法原子具身智能实训　/　2026.08</div>
-<div class="heading"><span>01</span><h2>Z1 真机动作联调</h2></div>
-<p>机器人在保护吊架下先向前伸手，随后左右臂依次举起。后半段可以看到它转向侧面，双手向前伸出，再转回正面。</p>
+<div class="heading"><span>01</span><h2 id="live-title">Z1 真机实训</h2></div>
+<h3><a href="#z1-motion">动作联调 ↓</a></h3>
+<p>在保护吊架下，Z1 先向前伸手，再交替抬臂，最后转向侧面、双臂前伸并回正。</p>
 <dl><div><dt>抬臂</dt><dd>00:08</dd></div><div><dt>换侧</dt><dd>00:18</dd></div><div><dt>转身</dt><dd>00:27</dd></div></dl>
-<p class="muted">现场实拍，原速无声。下方的路径跟踪与视觉定位数据来自仿真实验。</p>
+<h3><a href="#z1-guide">展厅语音导览 ↓</a></h3>
+<p>Z1 向观众问好后，依次介绍关节、电机和传感器的布局，以及激光雷达、深度相机等感知设备。片段节选自前两个展区的讲解。</p>
+<p class="muted">两段均为现场实拍。下方的路径跟踪与视觉定位数据来自仿真实验。</p>
 </div>
-<figure>
+<figure id="z1-motion">
 <video width="720" height="1280" controls playsinline preload="none" poster="z1-live.jpg" src="z1-live.mp4" aria-label="魔法原子 Z1 真机在保护吊架下完成抬臂、转身和回正"></video>
-<figcaption><small>真机实录　/　46 秒</small><a href="z1-live.mp4">单独播放 ↗</a></figcaption>
+<figcaption><strong>动作联调</strong><a href="z1-live.mp4" aria-label="单独播放 Z1 真机动作联调">单独播放 ↗</a></figcaption>
+<small>46 秒　/　原速无声</small>
+</figure>
+<figure id="z1-guide">
+<video width="414" height="736" controls playsinline preload="none" poster="z1-guide.jpg" src="z1-guide.mp4" aria-label="魔法原子 Z1 展厅语音导览，介绍运动控制和视觉感知"><track kind="subtitles" src="z1-guide.vtt" srclang="zh" label="中文提要" default></video>
+<figcaption><strong>展厅语音导览</strong><a href="z1-guide.mp4" aria-label="单独播放 Z1 展厅语音导览">单独播放 ↗</a></figcaption>
+<small>23 秒　/　现场原声 · 中文提要</small>
 </figure>
 </section>
 <section id="nav">
